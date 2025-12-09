@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nhật ký ăn uống & tập luyện trước Tết</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #111827;
+      --card: #020617;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --accent-strong: #16a34a;
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+      --border-soft: #1f2937;
+      --danger: #f97373;
+      --muted: #6b7280;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937 0, #020617 50%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.98));
+      border-radius: 26px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: var(--shadow-soft);
+      padding: 20px 18px 22px;
+      backdrop-filter: blur(18px);
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 24px 26px 26px;
+      }
+    }
+
+    header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title {
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f9fafb;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title span.logo-pill {
+      background: radial-gradient(circle at top left, #22c55e, #16a34a);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      border: 1px solid rgba(15, 23, 42, 0.9);
+      box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.5);
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    .goal-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      background: radial-gradient(circle at left, rgba(34, 197, 94, 0.18), transparent 60%);
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .goal-pill strong {
+      color: #bbf7d0;
+      font-weight: 600;
+    }
+
+    .goal-pill span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.25);
+    }
+
+    /* Controls */
+    .controls {
+      margin-top: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text-soft);
+    }
+
+    select {
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text-main);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 7px 14px;
+      font-size: 0.86rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.5);
+    }
+
+    .day-status {
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #4b5563;
+    }
+
+    .status-badge.done .status-dot {
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.4);
+    }
+
+    /* Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, rgba(15, 23, 42, 0.98), #020617);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 14px 14px 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 16px 18px 20px;
+      }
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title span.icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+    }
+
+    .pill-soft {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      white-space: nowrap;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meal-block,
+    .workout-block {
+      padding: 9px 10px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.96), #020617);
+      margin-bottom: 8px;
+    }
+
+    @media (min-width: 768px) {
+      .meal-block,
+      .workout-block {
+        padding: 10px 12px 12px;
+      }
+    }
+
+    .meal-title,
+    .workout-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meal-title span.dot-small,
+    .workout-title span.dot-small {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.35);
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 2px;
+    }
+
+    li {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 2px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    li::before {
+      content: "•";
+      color: rgba(248, 250, 252, 0.9);
+      font-size: 0.75rem;
+      margin-top: 1px;
+    }
+
+    /* Actions & notes */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: radial-gradient(circle at top left, var(--accent), var(--accent-strong));
+      color: #022c22;
+      font-weight: 600;
+      box-shadow: 0 10px 20px rgba(34, 197, 94, 0.35);
+      transition: transform 0.1s ease, box-shadow 0.1s ease,
+        filter 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 28px rgba(34, 197, 94, 0.45);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 16px rgba(34, 197, 94, 0.32);
+    }
+
+    button.secondary {
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-soft);
+      border: 1px solid rgba(75, 85, 99, 0.85);
+      box-shadow: none;
+      font-weight: 500;
+    }
+
+    button.secondary:hover {
+      filter: none;
+      border-color: rgba(148, 163, 184, 0.8);
+    }
+
+    .day-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      resize: vertical;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: rgba(15, 23, 42, 0.97);
+      padding: 10px 11px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      outline: none;
+      margin-top: 4px;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.5);
+    }
+
+    .note-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .footnote {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .day-title-big {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    .day-tagline {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-block">
+        <div class="title">
+          <span class="logo-pill">Pre-Tết Cut</span>
+          Nhật ký ăn uống & tập luyện
+        </div>
+        <p class="subtitle">
+          Mỗi ngày 1 bước nhỏ, cộng lại thành body mới trước Tết.
+        </p>
+      </div>
+      <div>
+        <div class="goal-pill">
+          <span class="dot"></span>
+          <span>Mục tiêu: <strong>70kg → 60kg</strong> trước Tết</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="select-group">
+        <label for="day-select">Chọn ngày theo dõi:</label>
+        <select id="day-select">
+          <option value="1">Ngày 1 - Khởi động</option>
+          <option value="2">Ngày 2 - Đều nhịp</option>
+          <option value="3">Ngày 3 - Tăng nhẹ</option>
+          <option value="4">Ngày 4 - Tập trung mông đùi</option>
+          <option value="5">Ngày 5 - Cardio nhiều hơn</option>
+          <option value="6">Ngày 6 - Siết lại</option>
+          <option value="7">Ngày 7 - Hồi phục chủ động</option>
+        </select>
+      </div>
+      <div class="day-status">
+        <div id="statusBadge" class="status-badge">
+          <span class="status-dot"></span>
+          <span id="statusText">Chưa đánh dấu hoàn thành</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="day-summary" style="margin-bottom: 10px;">
+      <div class="day-title-big" id="dayTitle">Ngày 1 - Khởi động nhẹ</div>
+      <div class="day-tagline" id="dayTagline">
+        Làm quen lại với ăn uống gọn gàng và vận động đều.
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- Thực đơn -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <span class="icon">🍽</span>
+              Thực đơn trong ngày
+            </div>
+            <p class="card-subtitle">
+              Ăn đủ - nhẹ bụng - ưu tiên đạm và rau, hạn chế dầu đường.
+            </p>
+          </div>
+          <div class="pill-soft">Template tuần 1 - có thể lặp lại</div>
+        </div>
+
+        <section>
+          <p class="section-label">Các bữa chính</p>
+
+          <div class="meal-block">
+            <div class="meal-title">
+              <span class="dot-small"></span>
+              Bữa sáng
+            </div>
+            <div id="mealBreakfast"></div>
+          </div>
+
+          <div class="meal-block">
+            <div class="meal-title">
+              <span class="dot-small"></span>
+              Bữa trưa
+            </div>
+            <div id="mealLunch"></div>
+          </div>
+
+          <div class="meal-block">
+            <div class="meal-title">
+              <span class="dot-small"></span>
+              Bữa tối
+            </div>
+            <div id="mealDinner"></div>
+          </div>
+
+          <p class="section-label" style="margin-top: 8px;">Snack & lưu ý</p>
+
+          <div class="meal-block">
+            <div class="meal-title">
+              <span class="dot-small"></span>
+              Snack - giữa buổi
+            </div>
+            <div id="mealSnacks"></div>
+          </div>
+
+          <div class="meal-block">
+            <div class="meal-title">
+              <span class="dot-small"></span>
+              Lưu ý trong ngày
+            </div>
+            <div id="mealNotes"></div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Bài tập & ghi chú -->
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              <span class="icon">💪</span>
+              Bài tập trong ngày
+            </div>
+            <p class="card-subtitle">
+              Tập để khỏe, không cần hành xác. Đều hơn là nhiều.
+            </p>
+          </div>
+          <div class="pill-soft" id="workoutTag">Mức: Dễ - Trung bình</div>
+        </div>
+
+        <section>
+          <p class="section-label">Cấu trúc buổi tập</p>
+
+          <div class="workout-block">
+            <div class="workout-title">
+              <span class="dot-small"></span>
+              Khởi động - 5 đến 7 phút
+            </div>
+            <div id="workoutWarmup"></div>
+          </div>
+
+          <div class="workout-block">
+            <div class="workout-title">
+              <span class="dot-small"></span>
+              Phần chính
+            </div>
+            <div id="workoutMain"></div>
+          </div>
+
+          <div class="workout-block">
+            <div class="workout-title">
+              <span class="dot-small"></span>
+              Thả lỏng
+            </div>
+            <div id="workoutCooldown"></div>
+          </div>
+
+          <div class="actions">
+            <button id="completeBtn">
+              ✅ Đã hoàn thành hôm nay
+            </button>
+            <button id="resetBtn" class="secondary">
+              ↺ Bỏ đánh dấu ngày này
+            </button>
+            <div class="day-label" id="dayLabelHint">
+              Ngày 1 - nhấn để lưu trạng thái vào trình duyệt
+            </div>
+          </div>
+
+          <div style="margin-top: 12px;">
+            <p class="section-label">Ghi chú cá nhân</p>
+            <textarea id="noteInput" placeholder="Ví dụ: Hôm nay tập xong thấy hơi mệt ở đâu, ăn có bị đói giữa buổi không, có phá luật gì không..."></textarea>
+            <p class="note-hint">
+              Ghi chú sẽ được lưu cục bộ trên máy của bạn, đổi ngày khác rồi quay lại vẫn còn.
+            </p>
+          </div>
+        </section>
+      </article>
+    </section>
+
+    <p class="footnote">
+      Gợi ý: dùng tuần 1 này làm khung. Tuần sau giữ 80%, chỉ cần thay đổi 1 - 2 món hoặc bài cho đỡ chán.
+    </p>
+  </div>
+
+  <script>
+    // Kế hoạch 7 ngày: thực đơn + bài tập
+    const plan = {
+      1: {
+        title: "Ngày 1 - Khởi động nhẹ",
+        tagline: "Làm quen lại với ăn uống gọn gàng và vận động đều.",
+        level: "Dễ - Trung bình",
+        meals: {
+          breakfast: [
+            "2 trứng luộc + 1 quả chuối",
+            "1 ly nước lọc hoặc nước ấm, tránh cà phê sữa, trà sữa"
+          ],
+          lunch: [
+            "1 chén cơm nhỏ",
+            "Thịt nạc kho hoặc ức gà luộc",
+            "1 đĩa rau luộc/xào ít dầu",
+            "Canh rau (bí, mồng tơi, cải...)"
+          ],
+          dinner: [
+            "1/2 chén cơm hoặc thay bằng khoai luộc",
+            "Cá hấp/luộc + nhiều rau",
+            "Không ăn trái cây quá ngọt sau 20h"
+          ],
+          snacks: [
+            "Giữa buổi sáng: 1 quả ổi hoặc táo nhỏ",
+            "Chiều: 1 hũ sữa chua không đường"
+          ],
+          notes: [
+            "Không uống nước ngọt, trà sữa trong ngày.",
+            "Uống ít nhất 1.5 - 2 lít nước chia nhiều lần."
+          ]
+        },
+        workout: {
+          warmup: [
+            "Xoay khớp cổ, vai, hông, gối, cổ chân mỗi động tác 10 vòng.",
+            "Đi bộ tại chỗ hoặc bước tại chỗ 2 - 3 phút."
+          ],
+          main: [
+            "Đi bộ nhanh ngoài trời hoặc tại chỗ 20 phút.",
+            "3 vòng:",
+            " - Squat: 12 lần",
+            " - Chống đẩy vào tường hoặc ghế: 10 lần",
+            " - Plank: 20 giây",
+            " - Gập bụng nhẹ: 12 lần"
+          ],
+          cooldown: [
+            "Giãn cơ đùi trước, đùi sau, bắp chân, lưng mỗi nhóm 20 - 30 giây.",
+            "Hít sâu thở chậm 1 - 2 phút."
+          ]
+        }
+      },
+      2: {
+        title: "Ngày 2 - Đều nhịp",
+        tagline: "Giữ nhịp ăn uống, không để bị đói quá rồi ăn bù.",
+        level: "Trung bình",
+        meals: {
+          breakfast: [
+            "1 ly sữa không đường",
+            "1 lát bánh mì + 1 trứng ốp la (ít dầu)"
+          ],
+          lunch: [
+            "1 chén cơm nhỏ",
+            "Thịt nạc rang/áp chảo",
+            "Rau luộc hoặc salad trộn ít dầu",
+            "Canh rau củ"
+          ],
+          dinner: [
+            "1/2 chén cơm",
+            "Đậu hũ sốt cà (ít dầu) hoặc cá kho",
+            "Rau xào ít dầu hoặc luộc"
+          ],
+          snacks: [
+            "Giữa buổi sáng: 1 trái cam hoặc bưởi",
+            "Chiều: 1 nắm nhỏ hạt (hạnh nhân, hạt điều không muối nếu có)"
+          ],
+          notes: [
+            "Ăn chậm, nhai kỹ, đặt muỗng xuống giữa các lần ăn.",
+            "Không ăn vặt linh tinh như bánh kẹo, bim bim."
+          ]
+        },
+        workout: {
+          warmup: [
+            "Xoay khớp đủ toàn thân 3 - 5 phút.",
+            "Đi bộ chậm tăng dần tốc độ 2 phút."
+          ],
+          main: [
+            "Đi bộ nhanh hoặc chạy chậm 25 phút.",
+            "3 - 4 vòng:",
+            " - Squat: 12 - 15 lần",
+            " - Glute bridge (nâng mông nằm): 15 lần",
+            " - Plank bên (side plank) mỗi bên 15 giây"
+          ],
+          cooldown: [
+            "Giãn cơ đùi trước, mông, lưng dưới.",
+            "Thả lỏng tay, lắc nhẹ toàn thân 1 phút."
+          ]
+        }
+      },
+      3: {
+        title: "Ngày 3 - Tăng nhẹ",
+        tagline: "Tập trung thêm vào bụng và đùi, vẫn giữ ăn sạch.",
+        level: "Trung bình",
+        meals: {
+          breakfast: [
+            "Yến mạch + sữa chua không đường + 1 ít trái cây (táo, chuối nhỏ)",
+            "Uống thêm nước lọc"
+          ],
+          lunch: [
+            "1 chén cơm nhỏ hoặc 1 phần bún/phở (ít nước béo, ưu tiên rau nhiều)",
+            "Thịt bò nạc hoặc ức gà",
+            "Rau xanh nhiều"
+          ],
+          dinner: [
+            "Không ăn cơm, chọn:",
+            " - Ức gà áp chảo ít dầu + rau luộc",
+            " - Hoặc cá + salad",
+            "Tránh ăn mặn buổi tối"
+          ],
+          snacks: [
+            "Giữa buổi sáng: 1 quả ổi hoặc táo",
+            "Chiều: 1 hũ sữa chua không đường hoặc 1 ly nước ép không đường (rau củ, ít trái cây)."
+          ],
+          notes: [
+            "Giảm bớt gia vị mặn và ngọt.",
+            "Không uống nước sau khi đã quá no, chia nhỏ trước đó."
+          ]
+        },
+        workout: {
+          warmup: [
+            "Đi bộ nhẹ 3 phút.",
+            "Xoay khớp và nghiêng người sang hai bên mỗi bên 10 lần."
+          ],
+          main: [
+            "Cardio: đi bộ nhanh hoặc nhảy dây nhẹ 10 - 15 phút.",
+            "3 - 4 vòng:",
+            " - Squat: 15 lần",
+            " - Lunge (chùng chân) mỗi chân 10 lần",
+            " - Plank: 25 - 30 giây",
+            " - Gập bụng chéo: mỗi bên 10 - 12 lần"
+          ],
+          cooldown: [
+            "Giãn cơ bụng, đùi trước, đùi sau, mông.",
+            "Thư giãn hít thở sâu."
+          ]
+        }
+      },
+      4: {
+        title: "Ngày 4 - Tập trung mông đùi",
+        tagline: "Đẩy mạnh vùng mông đùi, vẫn kiểm soát ăn sạch.",
+        level: "Trung bình - Hơi nặng",
+        meals: {
+          breakfast: [
+            "Bánh mì ức gà (bỏ da, ít sốt)",
+            "1 ly nước lọc hoặc trà không đường"
+          ],
+          lunch: [
+            "1 chén cơm nhỏ",
+            "Cá kho hoặc cá hấp",
+            "Nhiều rau luộc/xào ít dầu",
+            "Canh chua hoặc canh rau"
+          ],
+          dinner: [
+            "1/2 chén cơm hoặc khoai luộc",
+            "Thịt nạc/ức gà + rau luộc",
+            "Không ăn trái cây ngọt sau 20h"
+          ],
+          snacks: [
+            "Giữa buổi sáng: 1 quả chuối nhỏ",
+            "Chiều: 1 hũ sữa chua không đường hoặc 1 ít hạt"
+          ],
+          notes: [
+            "Tránh ăn đồ chiên ngập dầu, da gà, mỡ heo.",
+            "Không uống nước ngọt có gas."
+          ]
+        },
+        workout: {
+          warmup: [
+            "Đi bộ tại chỗ nâng gối nhẹ 2 - 3 phút.",
+            "Xoay khớp hông, gối, cổ chân kỹ hơn."
+          ],
+          main: [
+            "4 vòng:",
+            " - Squat: 15 lần",
+            " - Lunge bước tới: mỗi chân 12 lần",
+            " - Glute bridge: 15 - 20 lần",
+            " - Đưa chân ra sau đứng (kick back) mỗi chân 12 lần",
+            "Cardio nhẹ: đi bộ nhanh thêm 10 - 15 phút."
+          ],
+          cooldown: [
+            "Giãn cơ mông, đùi trước, đùi sau kỹ.",
+            "Hít thở sâu, thư giãn toàn thân."
+          ]
+        }
+      },
+      5: {
+        title: "Ngày 5 - Cardio nhiều hơn",
+        tagline: "Tập trung đốt mỡ qua cardio, ăn nhẹ bụng hơn.",
+        level: "Trung bình - Hơi nặng",
+        meals: {
+          breakfast: [
+            "Phở/bún bò, xin ít bánh, nhiều rau, ít nước béo.",
+            "Hạn chế uống kèm nước ngọt."
+          ],
+          lunch: [
+            "1 chén cơm nhỏ",
+            "Thịt nạc/ức gà/cá",
+            "Rau luộc hoặc salad",
+            "Canh rau củ"
+          ],
+          dinner: [
+            "Không ăn cơm.",
+            "Rau luộc + đậu hũ/ức gà/cá.",
+            "Nếu đói quá có thể thêm 1 ít khoai luộc."
+          ],
+          snacks: [
+            "Giữa buổi sáng: trái cây ít ngọt (bưởi, ổi, táo).",
+            "Chiều: 1 hũ sữa chua không đường."
+          ],
+          notes: [
+            "Uống nước rải đều trong ngày, tránh uống nhiều một lúc.",
+            "Nếu cảm thấy chóng mặt, giảm bớt cường độ tập."
+          ]
+        },
+        workout: {
+          warmup: [
+            "Xoay khớp đầy đủ 3 - 5 phút.",
+            "Đi bộ chậm tăng tốc dần 3 phút."
+          ],
+          main: [
+            "Cardio chính:",
+            " - 10 phút đi bộ nhanh",
+            " - 5 phút chạy chậm hoặc bước cao gối tại chỗ",
+            " - 10 phút đi bộ nhanh lại",
+            "2 - 3 vòng:",
+            " - Jumping jack nhẹ: 15 lần (hoặc đi bộ tại chỗ nếu khó)",
+            " - Squat: 12 lần",
+            " - Plank: 25 giây"
+          ],
+          cooldown: [
+            "Giãn cơ chân, lưng, vai.",
+            "Thở sâu, đi lại nhẹ nhàng vài phút."
+          ]
+        }
+      },
+      6: {
+        title: "Ngày 6 - Siết lại",
+        tagline: "Giữ kỷ luật ăn, tập toàn thân vừa phải.",
+        level: "Trung bình",
+        meals: {
+          breakfast: [
+            "Yến mạch + sữa không đường + 1 ít trái cây.",
+            "Hoặc 2 trứng luộc + 1 quả táo."
+          ],
+          lunch: [
+            "1 chén cơm nhỏ",
+            "Cá/ức gà/đậu hũ",
+            "Rau xanh nhiều",
+            "Canh rau"
+          ],
+          dinner: [
+            "1/2 chén cơm hoặc khoai luộc.",
+            "Thịt nạc + rau luộc.",
+            "Không ăn quá trễ sau 20h."
+          ],
+          snacks: [
+            "Giữa buổi sáng: trái cây ít ngọt.",
+            "Chiều: 1 ít hạt hoặc sữa chua không đường."
+          ],
+          notes: [
+            "Hạn chế tối đa đồ ngọt: bánh, kẹo, nước ngọt.",
+            "Nếu thèm đồ ngọt, uống nước, ăn trái cây ít ngọt thay thế."
+          ]
+        },
+        workout: {
+          warmup: [
+            "Xoay khớp, bước tại chỗ 3 - 5 phút.",
+            "Đứng gập người chạm tay vào gối hoặc ống chân 10 - 15 lần."
+          ],
+          main: [
+            "3 - 4 vòng:",
+            " - Squat: 15 lần",
+            " - Chống đẩy vào tường hoặc bàn: 10 - 12 lần",
+            " - Glute bridge: 15 - 20 lần",
+            " - Plank: 25 - 30 giây",
+            "Cardio nhẹ: đi bộ nhanh thêm 10 - 15 phút."
+          ],
+          cooldown: [
+            "Giãn cơ toàn thân 5 - 7 phút.",
+            "Thả lỏng vai, cổ, lưng, hít thở sâu."
+          ]
+        }
+      },
+      7: {
+        title: "Ngày 7 - Hồi phục chủ động",
+        tagline: "Nghỉ tương đối, vẫn vận động nhẹ để không ì người.",
+        level: "Dễ",
+        meals: {
+          breakfast: [
+            "Xôi gà (bỏ da, giảm mỡ), ăn vừa phải.",
+            "Thêm trái cây ít ngọt nếu thích."
+          ],
+          lunch: [
+            "1 chén cơm nhỏ.",
+            "Thịt/cá/đậu hũ.",
+            "Rau xanh nhiều.",
+            "Canh rau."
+          ],
+          dinner: [
+            "Ăn nhẹ: rau + đạm (đậu hũ, cá, ức gà).",
+            "Không ăn quá no buổi tối."
+          ],
+          snacks: [
+            "Có thể cho phép 1 món “thưởng” nhỏ nhưng không lạm dụng.",
+            "Nếu đã ăn “xả” hơn bình thường, tăng đi bộ nhẹ sau đó."
+          ],
+          notes: [
+            "Giữ nước đủ, không uống rượu bia nếu có thể tránh.",
+            "Ngày này tập trung ngủ, hồi phục, chuẩn bị cho tuần tiếp theo."
+          ]
+        },
+        workout: {
+          warmup: [
+            "Đi bộ chậm 5 - 10 phút (ngoài trời càng tốt).",
+            "Xoay khớp nhẹ nhàng."
+          ],
+          main: [
+            "Không cần tập nặng.",
+            "Gợi ý:",
+            " - Đi bộ thư giãn 20 - 30 phút.",
+            " - Hoặc tập giãn cơ toàn thân 15 - 20 phút (yoga nhẹ, kéo giãn)."
+          ],
+          cooldown: [
+            "Ngồi/ nằm thư giãn, tập trung hít thở.",
+            "Ghi chú lại cảm nhận sau 1 tuần."
+          ]
+        }
+      }
+    };
+
+    const STORAGE_DONE_PREFIX = "preTet-day-done-";
+    const STORAGE_NOTE_PREFIX = "preTet-day-note-";
+
+    const daySelect = document.getElementById("day-select");
+    const statusBadge = document.getElementById("statusBadge");
+    const statusText = document.getElementById("statusText");
+    const dayTitle = document.getElementById("dayTitle");
+    const dayTagline = document.getElementById("dayTagline");
+    const workoutTag = document.getElementById("workoutTag");
+    const dayLabelHint = document.getElementById("dayLabelHint");
+
+    const mealBreakfast = document.getElementById("mealBreakfast");
+    const mealLunch = document.getElementById("mealLunch");
+    const mealDinner = document.getElementById("mealDinner");
+    const mealSnacks = document.getElementById("mealSnacks");
+    const mealNotes = document.getElementById("mealNotes");
+
+    const workoutWarmup = document.getElementById("workoutWarmup");
+    const workoutMain = document.getElementById("workoutMain");
+    const workoutCooldown = document.getElementById("workoutCooldown");
+
+    const completeBtn = document.getElementById("completeBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const noteInput = document.getElementById("noteInput");
+
+    let currentDay = 1;
+
+    function createList(items) {
+      return "<ul>" + items.map(text => `<li>${text}</li>`).join("") + "</ul>";
+    }
+
+    function getDoneKey(day) {
+      return STORAGE_DONE_PREFIX + String(day);
+    }
+
+    function getNoteKey(day) {
+      return STORAGE_NOTE_PREFIX + String(day);
+    }
+
+    function loadDoneState(day) {
+      try {
+        const value = localStorage.getItem(getDoneKey(day));
+        return value === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveDoneState(day, done) {
+      try {
+        localStorage.setItem(getDoneKey(day), done ? "true" : "false");
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    function loadNote(day) {
+      try {
+        return localStorage.getItem(getNoteKey(day)) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function saveNote(day, text) {
+      try {
+        localStorage.setItem(getNoteKey(day), text);
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    function updateStatusUI(done) {
+      if (done) {
+        statusBadge.classList.add("done");
+        statusText.textContent = "Đã đánh dấu hoàn thành ngày này";
+        completeBtn.textContent = "✅ Đã hoàn thành (nhấn lại nếu muốn chỉnh)";
+      } else {
+        statusBadge.classList.remove("done");
+        statusText.textContent = "Chưa đánh dấu hoàn thành";
+        completeBtn.textContent = "✅ Đã hoàn thành hôm nay";
+      }
+    }
+
+    function renderDay(day) {
+      const d = plan[day];
+      if (!d) return;
+
+      currentDay = day;
+
+      dayTitle.textContent = d.title;
+      dayTagline.textContent = d.tagline;
+      workoutTag.textContent = "Mức: " + d.level;
+
+      mealBreakfast.innerHTML = createList(d.meals.breakfast);
+      mealLunch.innerHTML = createList(d.meals.lunch);
+      mealDinner.innerHTML = createList(d.meals.dinner);
+      mealSnacks.innerHTML = createList(d.meals.snacks);
+      mealNotes.innerHTML = createList(d.meals.notes);
+
+      workoutWarmup.innerHTML = createList(d.workout.warmup);
+      workoutMain.innerHTML = createList(d.workout.main);
+      workoutCooldown.innerHTML = createList(d.workout.cooldown);
+
+      const done = loadDoneState(day);
+      updateStatusUI(done);
+
+      const note = loadNote(day);
+      noteInput.value = note;
+
+      dayLabelHint.textContent = `Ngày ${day} - mọi thay đổi lưu trong trình duyệt của bạn`;
+    }
+
+    daySelect.addEventListener("change", () => {
+      const day = parseInt(daySelect.value, 10) || 1;
+      renderDay(day);
+    });
+
+    completeBtn.addEventListener("click", () => {
+      const currentDone = loadDoneState(currentDay);
+      const newDone = !currentDone;
+      saveDoneState(currentDay, newDone);
+      updateStatusUI(newDone);
+    });
+
+    resetBtn.addEventListener("click", () => {
+      saveDoneState(currentDay, false);
+      updateStatusUI(false);
+    });
+
+    noteInput.addEventListener("input", () => {
+      saveNote(currentDay, noteInput.value);
+    });
+
+    // Khởi tạo mặc định
+    renderDay(currentDay);
+  </script>
+</body>
+</html>
